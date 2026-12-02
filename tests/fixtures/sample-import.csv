@@ -1,0 +1,18 @@
+Category,Title,URL,Username,Password,Notes
+Banks,First National Bank,https://www.firstnational.example.com,john.doe@example.com,Bk!7xQ2m#Lp9,Checking and savings
+Banks,"Credit Union, Main Branch",https://www.mycu.example.com,jdoe1985,Cu$4vR8n!Tz2,"Security question: first pet
+Answer is in the family safe"
+Banks,Visa Credit Card,https://cards.example.com/login,john.doe@example.com,Vi5a&Kd3w@Hy7,Card ending 4821
+Emails,Gmail Personal,https://mail.google.com,john.doe@gmail.com,Gm@il9Zp!4Qx2,Recovery phone is on file
+Emails,Work Outlook,https://outlook.office.com,jdoe@company.example.com,Wk#8Lm2$Rv5n,Password rotates every 90 days
+Home Utilities,City Electric,https://www.cityelectric.example.com,jdoe.home,El3c!Tr1c@77Zq,Account #: 004-882-117
+Home Utilities,Water & Sewer,https://pay.watersewer.example.com,john.doe@example.com,Wa7er$Pay!2026,Autopay enabled
+Home Utilities,Natural Gas,https://www.gascompany.example.com,jdoe_gas,G@s4Home#Xk81,
+Internet Services,Home Internet (FiberNet),https://my.fibernet.example.com,john.doe@example.com,F1b3r!Net#5Hj9,"Router admin: 192.168.1.1
+Wi-Fi name: DoeHome-5G"
+Internet Services,Mobile Plan,https://account.mobilecarrier.example.com,555-123-4567,M0b!le$Plan7Qw3,PIN: see notes app
+Shopping,Amazon,https://www.amazon.com,john.doe@example.com,Amz#9Kp!2Lx6Rt,Prime member
+Shopping,Online Grocery,https://shop.grocery.example.com,jdoe,Gr0c3ry$Cart!48,"Uses ""Pickup"" at the north store"
+Social Media,Facebook,https://www.facebook.com,john.doe@example.com,Fb!5Xz@8Mn#2Qk,
+Entertainment,Netflix,https://www.netflix.com,john.doe@example.com,N3tfl!x$Watch44,Shared with family
+Entertainment,Spotify,https://www.spotify.com,jdoe,Sp0t!fy#Play2026,Family plan

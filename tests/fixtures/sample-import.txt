@@ -1,0 +1,105 @@
+=== Banks ===
+
+Title: First National Bank
+URL: https://www.firstnational.example.com
+Username: john.doe@example.com
+Password: Bk!7xQ2m#Lp9
+Notes: Checking and savings
+
+Title: Credit Union, Main Branch
+URL: https://www.mycu.example.com
+Username: jdoe1985
+Password: Cu$4vR8n!Tz2
+Notes: Security question: first pet
+  Answer is in the family safe
+
+Title: Visa Credit Card
+URL: https://cards.example.com/login
+Username: john.doe@example.com
+Password: Vi5a&Kd3w@Hy7
+Notes: Card ending 4821
+
+=== Emails ===
+
+Title: Gmail Personal
+URL: https://mail.google.com
+Username: john.doe@gmail.com
+Password: Gm@il9Zp!4Qx2
+Notes: Recovery phone is on file
+
+Title: Work Outlook
+URL: https://outlook.office.com
+Username: jdoe@company.example.com
+Password: Wk#8Lm2$Rv5n
+Notes: Password rotates every 90 days
+
+=== Home Utilities ===
+
+Title: City Electric
+URL: https://www.cityelectric.example.com
+Username: jdoe.home
+Password: El3c!Tr1c@77Zq
+Notes: Account #: 004-882-117
+
+Title: Water & Sewer
+URL: https://pay.watersewer.example.com
+Username: john.doe@example.com
+Password: Wa7er$Pay!2026
+Notes: Autopay enabled
+
+Title: Natural Gas
+URL: https://www.gascompany.example.com
+Username: jdoe_gas
+Password: G@s4Home#Xk81
+Notes:
+
+=== Internet Services ===
+
+Title: Home Internet (FiberNet)
+URL: https://my.fibernet.example.com
+Username: john.doe@example.com
+Password: F1b3r!Net#5Hj9
+Notes: Router admin: 192.168.1.1
+  Wi-Fi name: DoeHome-5G
+
+Title: Mobile Plan
+URL: https://account.mobilecarrier.example.com
+Username: 555-123-4567
+Password: M0b!le$Plan7Qw3
+Notes: PIN: see notes app
+
+=== Shopping ===
+
+Title: Amazon
+URL: https://www.amazon.com
+Username: john.doe@example.com
+Password: Amz#9Kp!2Lx6Rt
+Notes: Prime member
+
+Title: Online Grocery
+URL: https://shop.grocery.example.com
+Username: jdoe
+Password: Gr0c3ry$Cart!48
+Notes: Uses "Pickup" at the north store
+
+=== Social Media ===
+
+Title: Facebook
+URL: https://www.facebook.com
+Username: john.doe@example.com
+Password: Fb!5Xz@8Mn#2Qk
+Notes:
+
+=== Entertainment ===
+
+Title: Netflix
+URL: https://www.netflix.com
+Username: john.doe@example.com
+Password: N3tfl!x$Watch44
+Notes: Shared with family
+
+Title: Spotify
+URL: https://www.spotify.com
+Username: jdoe
+Password: Sp0t!fy#Play2026
+Notes: Family plan

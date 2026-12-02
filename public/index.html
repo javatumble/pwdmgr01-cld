@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="color-scheme" content="light">
+  <title>Password Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>🔑 Vault</h1>
+      <nav id="categoryList"></nav>
+      <div class="sidebar-footer">
+        <button id="changePwBtn" class="btn btn-ghost full" title="Change login password"><span class="lbl-long">Change login password</span><span class="lbl-short">Password</span></button>
+        <button id="logoutBtn" class="btn btn-ghost full">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="toolbar">
+        <input id="search" type="search" placeholder="Search title, URL, username, notes…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button id="importBtn" class="btn btn-ghost">Import</button>
+        <button id="exportBtn" class="btn btn-ghost">Export</button>
+        <button id="addEntryBtn" class="btn btn-primary">+ Add entry</button>
+      </header>
+      <div class="section-head">
+        <h2 id="listTitle">All entries</h2>
+        <span id="categoryActions"></span>
+      </div>
+      <div id="entries" class="entries"></div>
+    </main>
+  </div>
+
+  <!-- Entry modal -->
+  <dialog id="entryDialog">
+    <form id="entryForm" method="dialog">
+      <h3 id="entryDialogTitle">Add entry</h3>
+      <input type="hidden" id="entryId">
+      <label>Title *<input id="fTitle" required placeholder="e.g. Chase Bank"></label>
+      <label>Category
+        <select id="fCategory"></select>
+      </label>
+      <label>Website URL<input id="fUrl" inputmode="url" placeholder="https://example.com" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <label>Username<input id="fUsername" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <label>Password
+        <div class="pw-row">
+          <input id="fPassword" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button type="button" id="togglePw" class="btn btn-ghost">Show</button>
+          <button type="button" id="genPw" class="btn btn-ghost">Generate</button>
+        </div>
+      </label>
+      <label>Notes<textarea id="fNotes" rows="3"></textarea></label>
+      <p id="entryError" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelEntry" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Category modal -->
+  <dialog id="categoryDialog">
+    <form id="categoryForm" method="dialog">
+      <h3 id="categoryDialogTitle">New category</h3>
+      <input type="hidden" id="categoryId">
+      <label>Name<input id="fCategoryName" required></label>
+      <p id="categoryError" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelCategory" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Change login password modal -->
+  <dialog id="pwDialog">
+    <form id="pwForm" method="dialog">
+      <h3>Change login password</h3>
+      <label>Current password<input id="pCurrent" type="password" autocomplete="current-password" required></label>
+      <label>New password (at least 8 characters)<input id="pNew" type="password" autocomplete="new-password" required minlength="8"></label>
+      <label>Confirm new password<input id="pConfirm" type="password" autocomplete="new-password" required></label>
+      <p id="pwError" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelPw" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Change password</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Export modal -->
+  <dialog id="exportDialog">
+    <form id="exportForm" method="dialog">
+      <h3>Export data</h3>
+      <label>What to export
+        <select id="xScope"></select>
+      </label>
+      <label>Format
+        <select id="xFormat">
+          <option value="csv">CSV (opens in Excel / Google Sheets)</option>
+          <option value="txt">Plain text</option>
+        </select>
+      </label>
+      <p class="hint">Exporting all categories creates one file grouped by category. Passwords are saved in plain text, so keep the file somewhere safe.</p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelExport" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Download</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Import modal -->
+  <dialog id="importDialog">
+    <form id="importForm" method="dialog">
+      <h3>Import data</h3>
+      <label>Choose a file (.csv or .txt)
+        <input type="file" id="iFile" accept=".csv,.tsv,.txt,text/csv,text/plain">
+      </label>
+      <label>…or paste your data here
+        <textarea id="iText" rows="8" spellcheck="false" placeholder="Paste CSV or plain text"></textarea>
+      </label>
+      <div class="row2">
+        <label>Format
+          <select id="iFormat">
+            <option value="auto">Auto-detect</option>
+            <option value="csv">CSV</option>
+            <option value="txt">Plain text</option>
+          </select>
+        </label>
+        <label>Category for entries without one
+          <select id="iCategory"></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" id="iSkipDup" checked> Skip entries that already exist</label>
+      <details>
+        <summary>Accepted formats</summary>
+        <p class="hint"><strong>CSV</strong> needs a header row. Recognized columns: Category, Title, URL, Username, Password, Notes (the Category column is optional; Name, Website, Login and similar names also work).</p>
+<pre>Category,Title,URL,Username,Password,Notes
+Banks,Chase,https://chase.com,me@mail.com,s3cret,Main account</pre>
+        <p class="hint"><strong>Plain text</strong>: one block per entry, separated by a blank line. Optional <code>=== Category ===</code> lines set the category for the entries below them.</p>
+<pre>=== Banks ===
+
+Title: Chase
+URL: https://chase.com
+Username: me@mail.com
+Password: s3cret
+Notes: Main account</pre>
+        <p class="hint">Missing categories are created automatically.</p>
+      </details>
+      <p id="importMsg" class="error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" id="cancelImport" class="btn btn-ghost">Cancel</button>
+        <button type="submit" class="btn btn-primary">Import</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
